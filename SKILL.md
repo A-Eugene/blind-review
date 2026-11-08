@@ -1,6 +1,6 @@
 ---
 name: blind-review
-description: Have a fresh subagent that never saw your reasoning design its own answer to the owner's question before it reads yours, then list every difference. Use it at a decision point a project's CLAUDE.md names, or before committing a design that is costly to reverse. Includes an independent recompute, where a second fresh subagent rebuilds a result from the committed spec alone and the two outputs must match.
+description: Have a fresh subagent that never saw your reasoning design its own answer to the owner's question before it reads yours, then list every difference. Use it before committing a design, an analysis, a test or a verdict that is costly to reverse, and wherever a project's CLAUDE.md names it. Includes an independent recompute, where a second fresh subagent rebuilds a result from the committed spec alone and the two outputs must match.
 ---
 
 # blind-review
