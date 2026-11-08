@@ -14,7 +14,7 @@ agrees with its own reasoning. A subagent that never saw that reasoning can disa
   author's context.
 - Never reuse a reviewer for a later review. A reviewer that has seen earlier results is not blind.
 - Start each reviewer on the session's model, and pass `effort` equal to the session's own effort
-  level.
+  level when the session can read it. Otherwise leave `effort` unset.
 - Call 1 needs only the owner's question and the inputs, so start it as soon as the question is set
   and let it run while the author writes their version.
 
@@ -46,6 +46,9 @@ author's version breaks. It may now open what was off limits.
 Keep the two calls separate. In one call, the reviewer can read the author's version before
 writing its own.
 
+When the harness cannot send a message to a running subagent, start a new subagent for call 2.
+Give it the reviewer's call 1 answer as text, plus the path to the author's version.
+
 ## Settle every difference
 
 - The author settles each difference or puts it to the owner before committing.
@@ -53,9 +56,15 @@ writing its own.
 
 ## Recompute
 
-When the project's CLAUDE.md asks for one, a second fresh subagent gets only the committed spec and
+When a result comes from code the author wrote, or when the project's CLAUDE.md asks for one, a
+second fresh subagent gets only the committed spec and
 the inputs, writes its own code, and computes the result. Both outputs must match on a fixed sample
 before the result commits. A mismatch is a bug in one of them until shown otherwise.
+
+## Without subagents
+
+When the harness cannot start a fresh subagent, the review cannot run. Say so in the reply, with the
+reason. Never run the review in the author's own context and call it blind.
 
 ## Limits
 
