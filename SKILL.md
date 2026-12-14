@@ -78,13 +78,6 @@ writing its own.
 When the harness cannot send a message to a running subagent, start a new subagent for call 2.
 Give it the reviewer's call 1 answer as text, plus the path to the author's version.
 
-## Say whether a review ran
-
-A reply that reports a test result or gives a verdict ends with one of these lines:
-
-- `Blind review: yes, it changed <what>.`
-- `Blind review: no, because <reason>.`
-
 ## Settle every difference
 
 - The author settles each difference or puts it to the owner before committing.
