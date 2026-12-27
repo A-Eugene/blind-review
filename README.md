@@ -43,6 +43,8 @@ git clone https://github.com/A-Eugene/blind-review && blind-review/install.sh
 `install.sh` copies the skill into `~/.claude/skills/blind-review`. For one
 repository only, copy `SKILL.md` into its `.claude/skills/blind-review/`.
 
+`install.sh` also turns on auto-update, through one hook that serves every skill installed this way (`~/.claude/skill-updates/update.sh`). When a session starts or you send a message, it checks GitHub in the background, at most once every 10 minutes per machine. When `main` has moved past the installed commit, it reinstalls with the same command. The next message in an open session tells Claude to load the skill again if its text changed. An install from uncommitted or unpushed changes is left alone. The result of the last check is in `~/.claude/skill-updates/log`.
+
 To have Claude load it without being asked, add this to `~/.claude/CLAUDE.md`:
 
 ```
